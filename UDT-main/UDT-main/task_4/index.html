@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сделки</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .filter { margin-bottom: 20px; }
+        select { padding: 5px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Список сделок</h1>
+    
+    <div class="filter">
+        <label for="statusFilter">Фильтр по статусу:</label>
+        <select id="statusFilter">
+            <option value="">Все</option>
+            <option value="WON">WON</option>
+            <option value="LOSE">LOSE</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+        </select>
+    </div>
+    
+    <table id="dealsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Статус</th>
+                <th>Сумма</th>
+            </tr>
+        </thead>
+        <tbody id="dealsBody">
+        </tbody>
+    </table>
+
+    <script>
+        let dealsData = [
+            {"id": 101, "title": "Сделка 1", "status": "WON", "amount": 10000},
+            {"id": 102, "title": "Сделка 2", "status": "LOSE", "amount": 5000},
+            {"id": 103, "title": "Сделка 3", "status": "IN_PROGRESS", "amount": 8000}
+        ];
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable(dealsData);
+        });
+        
+        function renderTable(deals) {
+            const tbody = document.getElementById('dealsBody');
+            tbody.innerHTML = '';
+            
+            deals.forEach(deal => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = deal.id;
+                row.insertCell(1).textContent = deal.title;
+                row.insertCell(2).textContent = deal.status;
+                row.insertCell(3).textContent = deal.amount;
+            });
+        }
+        
+        document.getElementById('statusFilter').addEventListener('change', function() {
+            const filterValue = this.value;
+            const filteredDeals = filterValue ? 
+                dealsData.filter(deal => deal.status === filterValue) : 
+                dealsData;
+            renderTable(filteredDeals);
+        });
+    </script>
+</body>
+</html>
